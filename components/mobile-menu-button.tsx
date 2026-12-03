@@ -42,6 +42,8 @@ const MobileMenuButton = ({ label, icon, as = "button", ...rest }: MobileMenuBut
       <Text
         fontSize="xs"
         fontWeight="500"
+        // A third of a 320px bar leaves ~60px once padded; keep the label on one line.
+        whiteSpace="nowrap"
         color={{ _light: "neutral.1000", _dark: "neutralD.1000" }}
       >
         {label}
@@ -53,7 +55,7 @@ const MobileMenuButton = ({ label, icon, as = "button", ...rest }: MobileMenuBut
     <VStack
       gap={0}
       rounded="md"
-      px={6}
+      px={2}
       w="100%"
       {...rest}
       asChild

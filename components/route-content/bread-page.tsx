@@ -62,8 +62,20 @@ function formatBakersPercent(value: number): string {
   return `${Number(value.toFixed(2))}%`;
 }
 
+// Fixed locale so server and client render the same string. Big batches get a
+// thousands separator ("7,625 g") instead of a bare "7625 g".
+const gramFormatters = new Map<number, Intl.NumberFormat>();
+
 function formatGrams(value: number, decimals: number): string {
-  return decimals === 0 ? `${value} g` : `${value.toFixed(decimals)} g`;
+  let formatter = gramFormatters.get(decimals);
+  if (!formatter) {
+    formatter = new Intl.NumberFormat("en-US", {
+      minimumFractionDigits: decimals,
+      maximumFractionDigits: decimals,
+    });
+    gramFormatters.set(decimals, formatter);
+  }
+  return `${formatter.format(value)} g`;
 }
 
 function dateToParts(date: Date): { day: string; time: string } {
@@ -370,20 +382,36 @@ export default function BreadPage() {
                   {ingredients.map((ingredient) => (
                     <Table.Row key={ingredient.key}>
                       <Table.Cell>{ingredient.label}</Table.Cell>
-                      <Table.Cell fontVariantNumeric="tabular-nums" textAlign="end">
+                      <Table.Cell
+                        fontVariantNumeric="tabular-nums"
+                        textAlign="end"
+                        whiteSpace="nowrap"
+                      >
                         {formatGrams(ingredient.grams, ingredient.decimals)}
                       </Table.Cell>
-                      <Table.Cell fontVariantNumeric="tabular-nums" textAlign="end">
+                      <Table.Cell
+                        fontVariantNumeric="tabular-nums"
+                        textAlign="end"
+                        whiteSpace="nowrap"
+                      >
                         {formatBakersPercent(ingredient.bakersPercent)}
                       </Table.Cell>
                     </Table.Row>
                   ))}
                   <Table.Row fontWeight="semibold">
                     <Table.Cell>Total</Table.Cell>
-                    <Table.Cell fontVariantNumeric="tabular-nums" textAlign="end">
-                      {Math.round(totalIngredientGrams)} g
+                    <Table.Cell
+                      fontVariantNumeric="tabular-nums"
+                      textAlign="end"
+                      whiteSpace="nowrap"
+                    >
+                      {formatGrams(Math.round(totalIngredientGrams), 0)}
                     </Table.Cell>
-                    <Table.Cell fontVariantNumeric="tabular-nums" textAlign="end">
+                    <Table.Cell
+                      fontVariantNumeric="tabular-nums"
+                      textAlign="end"
+                      whiteSpace="nowrap"
+                    >
                       {formatBakersPercent(sumBakersPercent(recipe))}
                     </Table.Cell>
                   </Table.Row>
