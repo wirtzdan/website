@@ -36,6 +36,10 @@ const buttonRecipe = defineRecipe({
   base: {
     fontWeight: "500",
     borderRadius: "lg",
+    // Press feedback lands in 150ms on a strong ease-out (Chakra's default is
+    // 200ms on the built-in curve).
+    transitionDuration: "fast",
+    transitionTimingFunction: "cubic-bezier(0.23, 1, 0.32, 1)",
     _active: {
       transform: "scale(0.97)",
     },

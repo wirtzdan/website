@@ -5,6 +5,7 @@ import React from "react";
 import { Box, Button, Drawer, Portal } from "@chakra-ui/react";
 import { EnvelopeIcon, RssIcon } from "@heroicons/react/24/outline";
 
+import { drawerMotion } from "./drawer-motion";
 import MobileMenuButton from "./mobile-menu-button";
 import SubscribeCard from "@/components/subscribe-card";
 
@@ -38,17 +39,20 @@ const NewsletterDrawer = ({ placement }: NewsletterDrawerProps) => {
         }}
       >
         <Portal>
-          <Drawer.Backdrop>
-            <Drawer.Positioner>
-              <Drawer.Content borderTopRadius="6px" bg={{ _light: "white", _dark: "neutralD.50" }}>
-                <Drawer.CloseTrigger />
-                <Drawer.Header>Subscribe</Drawer.Header>
-                <Drawer.Body pb="calc(1rem + var(--safe-bottom, 0px))" overscrollBehavior="contain">
-                  <SubscribeCard card={false} />
-                </Drawer.Body>
-              </Drawer.Content>
-            </Drawer.Positioner>
-          </Drawer.Backdrop>
+          <Drawer.Backdrop css={drawerMotion} />
+          <Drawer.Positioner>
+            <Drawer.Content
+              borderTopRadius="6px"
+              bg={{ _light: "white", _dark: "neutralD.50" }}
+              css={drawerMotion}
+            >
+              <Drawer.CloseTrigger />
+              <Drawer.Header>Subscribe</Drawer.Header>
+              <Drawer.Body pb="calc(1rem + var(--safe-bottom, 0px))" overscrollBehavior="contain">
+                <SubscribeCard card={false} />
+              </Drawer.Body>
+            </Drawer.Content>
+          </Drawer.Positioner>
         </Portal>
       </Drawer.Root>
     </Box>

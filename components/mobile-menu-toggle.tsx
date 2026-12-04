@@ -15,25 +15,9 @@ import {
 import { GithubLogo, LinkedinLogo, TwitterLogo, YoutubeLogo } from "phosphor-react";
 import { Bars3Icon } from "@heroicons/react/24/solid";
 
+import { drawerMotion } from "./drawer-motion";
 import MobileMenuButton from "./mobile-menu-button";
 import MobileMenuItem from "./mobile-menu-item";
-
-// Backdrop and sheet share one curve. Open is 200ms, close is 150ms.
-// ease-in-smooth is cubic-bezier(0.32, 0.72, 0, 1): a strong ease-out.
-const drawerMotion = {
-  "&[data-state=open]": {
-    animationDuration: "moderate",
-    animationTimingFunction: "ease-in-smooth",
-  },
-  "&[data-state=closed]": {
-    animationDuration: "fast",
-    animationTimingFunction: "ease-in-smooth",
-  },
-  "@media (prefers-reduced-motion: reduce)": {
-    "&[data-state=open]": { animationName: "fade-in" },
-    "&[data-state=closed]": { animationName: "fade-out" },
-  },
-};
 
 const MobileMenuToggle = () => {
   const { open, onOpen, onClose } = useDisclosure();

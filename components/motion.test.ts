@@ -31,11 +31,21 @@ test("the drawer sheet is not nested in the backdrop", () => {
 
   expect(drawer).toMatch(/<Drawer\.Backdrop[^>]*\/>/);
   expect(drawer).not.toContain("<Drawer.Backdrop>");
-  expect(drawer).toContain('animationDuration: "moderate"');
-  expect(drawer).toContain('animationDuration: "fast"');
+  expect(drawer).toContain("css={drawerMotion}");
+  const motion = read("./drawer-motion.ts");
+  expect(motion).toContain('animationDuration: "moderate"');
+  expect(motion).toContain('animationDuration: "fast"');
   expect(drawer).not.toContain("btnRef");
   expect(drawer).not.toContain("finalFocusEl");
   expect(drawer).not.toContain("Newsletter");
+});
+
+test("the newsletter sheet is a sibling of its backdrop and shares the drawer motion", () => {
+  const drawer = read("./newsletter-drawer.tsx");
+
+  expect(drawer).toMatch(/<Drawer\.Backdrop[^>]*\/>/);
+  expect(drawer).not.toContain("</Drawer.Backdrop>");
+  expect(drawer).toContain("css={drawerMotion}");
 });
 
 test("framer-motion is not used for the nav or the home recording dot", () => {
