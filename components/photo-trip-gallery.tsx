@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, type MouseEvent, type ReactNode } from "react";
 import Image from "next/image";
-import { Box, Icon, Image as ChakraImage, Text, chakra } from "@chakra-ui/react";
+import { Box, Icon, IconButton, Image as ChakraImage, Text, chakra } from "@chakra-ui/react";
 import { ChevronLeftIcon, ChevronRightIcon, XMarkIcon } from "@heroicons/react/24/outline";
 
 import {
@@ -133,29 +133,24 @@ export default function PhotoTripGallery({
           justifyContent="center"
           onClick={() => setActiveIndex(null)}
         >
-          <PlainButton
+          <IconButton
             ref={closeRef}
-            type="button"
             aria-label="Close"
+            variant="plain"
+            size="md"
             position="absolute"
             top={4}
             right={4}
+            _active={{ transform: "none" }}
             color="white"
             bg="blackAlpha.600"
-            borderWidth={0}
             rounded="full"
-            w={10}
-            h={10}
-            display="flex"
-            alignItems="center"
-            justifyContent="center"
-            cursor="pointer"
             onClick={stopAnd(() => setActiveIndex(null))}
           >
             <Icon boxSize={6} asChild>
               <XMarkIcon />
             </Icon>
-          </PlainButton>
+          </IconButton>
           {photos.length > 1 ? (
             <>
               <OverlayButton
@@ -278,29 +273,24 @@ function OverlayButton({
   children: ReactNode;
 }) {
   return (
-    <PlainButton
-      type="button"
+    <IconButton
       aria-label={label}
+      variant="plain"
+      size="md"
       position="absolute"
       top="50%"
       left={side === "left" ? 4 : undefined}
       right={side === "right" ? 4 : undefined}
       transform="translateY(-50%)"
+      _active={{ transform: "translateY(-50%)" }}
       color="white"
       bg="blackAlpha.600"
-      borderWidth={0}
       rounded="full"
-      w={10}
-      h={10}
-      display="flex"
-      alignItems="center"
-      justifyContent="center"
-      cursor="pointer"
       onClick={stopAnd(onClick)}
     >
       <Icon boxSize={6} asChild>
         {children}
       </Icon>
-    </PlainButton>
+    </IconButton>
   );
 }

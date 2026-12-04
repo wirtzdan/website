@@ -1,7 +1,7 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
-import { Box, HStack, SegmentGroup, SimpleGrid, VStack } from "@chakra-ui/react";
+import { useState } from "react";
+import { HStack, Icon, SegmentGroup, SimpleGrid, VStack } from "@chakra-ui/react";
 import { BookOpenIcon, HeartIcon } from "@heroicons/react/24/solid";
 import sorter from "sort-isostring";
 
@@ -21,13 +21,6 @@ type BookFilter = "all" | "favorites";
 // Two columns on desktop: about three rows sit above the fold; the first row gets priority.
 const EAGER_COVERS = 6;
 const HIGH_PRIORITY_COVERS = 2;
-
-const segmentIcon = {
-  width: 16,
-  height: 16,
-  display: "block",
-  flexShrink: 0,
-} as const;
 
 function BookGrid({
   books,
@@ -70,14 +63,6 @@ function byDateReadDescending(left: BookSummary, right: BookSummary) {
     return -1;
   }
   return sorter(right.dateRead, left.dateRead);
-}
-
-function FilterIcon({ children }: { children: ReactNode }) {
-  return (
-    <Box boxSize="16px" flexShrink={0} display="flex" alignItems="center" justifyContent="center">
-      {children}
-    </Box>
-  );
 }
 
 export default function BooksPage({ books }: BooksPageProps) {
@@ -134,9 +119,9 @@ export default function BooksPage({ books }: BooksPageProps) {
               _before={{ display: "none" }}
             >
               <HStack gap="1.5">
-                <FilterIcon>
-                  <BookOpenIcon width={16} height={16} aria-hidden style={segmentIcon} />
-                </FilterIcon>
+                <Icon boxSize="4" asChild>
+                  <BookOpenIcon aria-hidden />
+                </Icon>
                 <SegmentGroup.ItemText>All</SegmentGroup.ItemText>
               </HStack>
               <SegmentGroup.ItemHiddenInput />
@@ -155,9 +140,9 @@ export default function BooksPage({ books }: BooksPageProps) {
               _before={{ display: "none" }}
             >
               <HStack gap="1.5">
-                <FilterIcon>
-                  <HeartIcon width={16} height={16} aria-hidden style={segmentIcon} />
-                </FilterIcon>
+                <Icon boxSize="4" asChild>
+                  <HeartIcon aria-hidden />
+                </Icon>
                 <SegmentGroup.ItemText>Favorites</SegmentGroup.ItemText>
               </HStack>
               <SegmentGroup.ItemHiddenInput />

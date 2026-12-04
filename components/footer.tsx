@@ -1,9 +1,9 @@
 "use client";
-import { Button, HStack, IconButton } from "@chakra-ui/react";
+import { HStack, IconButton } from "@chakra-ui/react";
 import { GithubLogo, LinkedinLogo, TwitterLogo, YoutubeLogo } from "phosphor-react";
-import NextLink from "next/link";
 
 import Container from "@/components/container";
+import Link from "@/components/link";
 
 interface FooterLinkProps {
   href: string;
@@ -12,16 +12,15 @@ interface FooterLinkProps {
 
 const FooterLink = ({ href, name }: FooterLinkProps) => {
   return (
-    <Button
-      color={{ _light: "neutral.1000", _dark: "neutralD.1000" }}
-      _hover={{ color: { _light: "neutral.1100", _dark: "neutralD.1100" } }}
-      textStyle="sm"
+    <Link
+      href={href}
       unstyled
-      asChild
-      type={undefined}
+      color={{ _light: "neutral.1000", _dark: "neutralD.1000" }}
+      _hover={{ color: { _light: "neutral.1100", _dark: "neutralD.1100" }, textDecoration: "none" }}
+      textStyle="sm"
     >
-      <NextLink href={href}>{name}</NextLink>
-    </Button>
+      {name}
+    </Link>
   );
 };
 
