@@ -1,16 +1,19 @@
 "use client";
 
-import { Center, type CenterProps, Text, VStack } from "@chakra-ui/react";
+import { EmptyState as ChakraEmptyState } from "@chakra-ui/react";
 
-type EmptyStateProps = CenterProps & {
+type EmptyStateProps = ChakraEmptyState.RootProps & {
   title: string;
   description: string;
 };
 
 export default function EmptyState({ title, description, minH = "36", ...rest }: EmptyStateProps) {
   return (
-    <Center
-      w="100%"
+    <ChakraEmptyState.Root
+      size="sm"
+      display="flex"
+      alignItems="center"
+      justifyContent="center"
       minH={minH}
       px={6}
       py={8}
@@ -20,14 +23,25 @@ export default function EmptyState({ title, description, minH = "36", ...rest }:
       bg={{ _light: "white", _dark: "neutralD.100" }}
       {...rest}
     >
-      <VStack gap={2} maxW="65ch" textAlign="center">
-        <Text fontWeight="600" textWrap="balance">
+      <ChakraEmptyState.Content gap={2} maxW="65ch" textAlign="center">
+        <ChakraEmptyState.Title
+          as="p"
+          fontWeight="600"
+          fontSize="inherit"
+          lineHeight="inherit"
+          textWrap="balance"
+        >
           {title}
-        </Text>
-        <Text color={{ _light: "neutral.1000", _dark: "neutralD.1000" }} textWrap="pretty">
+        </ChakraEmptyState.Title>
+        <ChakraEmptyState.Description
+          fontSize="inherit"
+          lineHeight="inherit"
+          color={{ _light: "neutral.1000", _dark: "neutralD.1000" }}
+          textWrap="pretty"
+        >
           {description}
-        </Text>
-      </VStack>
-    </Center>
+        </ChakraEmptyState.Description>
+      </ChakraEmptyState.Content>
+    </ChakraEmptyState.Root>
   );
 }
