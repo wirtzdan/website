@@ -29,6 +29,10 @@ const ATTRIBUTION_CHECKS = [
     re: /(?:^|\n)\s*(?:—|--|–)\s+\S.*\bbot\s*$/im,
   },
   {
+    name: '"Open in Cursor" / "Open in Web" buttons',
+    re: /cursor_cta=open_in_|alt="Open in (?:Cursor|Web)"/i,
+  },
+  {
     name: "robot / coding-agent footer",
     re: /🤖|Generated with coding agent/i,
   },
@@ -52,6 +56,9 @@ const CHECKLIST_RE = /^[\t ]*- \[[ xX]\]/m;
 const URL_RE = /https?:\/\/[^\s)]+/i;
 const MEDIA_RE =
   /!\[[^\]]*]\([^)]+\)|<img\b|https:\/\/github\.com\/user-attachments\/assets\/|https:\/\/cursor\.com\/artifacts\//i;
+
+const TABLE_HEADER_RE = /^\s*\|.*\bBefore\b.*\|.*\bAfter\b.*\|/im;
+const MOBILE_ROW_RE = /^\s*\|\s*(?:\*\*)?Mobile\b/im;
 
 function sectionAfter(body, headingRe) {
   const match = headingRe.exec(body);
@@ -115,6 +122,11 @@ function checkVisuals(text) {
     const hasEvidence = MEDIA_RE.test(section) || VISUALS_OMISSION_RE.test(section);
     if (!hasEvidence) {
       errors.push("`## Visuals` has no before/after media and no explicit omission reason.");
+    }
+    if (TABLE_HEADER_RE.test(section) && !MOBILE_ROW_RE.test(section)) {
+      errors.push(
+        "`## Visuals` table has no `Mobile` (~390px) row. UI changes need Desktop and Mobile.",
+      );
     }
     return errors;
   }
@@ -277,6 +289,19 @@ Visuals omitted: docs only.
     body: `${PASSING_BODY}\n\n<sub>🤖 Generated with coding agent</sub>\n`,
     expect: /Generated with|robot/i,
     name: "generated-with footer",
+  },
+  {
+    body: PASSING_BODY.replace(
+      "Visuals omitted: docs and tooling only, no UI change.",
+      "| | Before | After |\n|---|---|---|\n| Desktop | ![Before](a.png) | ![After](b.png) |",
+    ),
+    expect: /Mobile/i,
+    name: "visuals table without a mobile row",
+  },
+  {
+    body: `${PASSING_BODY}\n<div><a href="https://cursor.com/agents/x?cursor_cta=open_in_web"><img alt="Open in Web"></a></div>\n`,
+    expect: /Open in Cursor/i,
+    name: "cursor buttons",
   },
 ];
 

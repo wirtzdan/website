@@ -18,12 +18,12 @@ QA checklist:
 
 ## Visuals
 
-<!-- Attach files with `gh pr create/edit --attach`. Do not commit screenshots into the repo. Backend-only or docs-only: delete this section and say why in Details. -->
+<!-- Attach files with `gh pr create/edit --attach`. Do not commit screenshots into the repo. UI changes need both the Desktop (~1440px) and Mobile (~390px) rows; a PR missing the Mobile row is not ready. Backend-only or docs-only: delete this section and say why in Details. -->
 
-| | Before | After |
-|---|---|---|
+|         | Before                                    | After                                   |
+| ------- | ----------------------------------------- | --------------------------------------- |
 | Desktop | ![Before, desktop: …](before-desktop.png) | ![After, desktop: …](after-desktop.png) |
-| Mobile | ![Before, mobile: …](before-mobile.png) | ![After, mobile: …](after-mobile.png) |
+| Mobile  | ![Before, mobile: …](before-mobile.png)   | ![After, mobile: …](after-mobile.png)   |
 
 ![](demo.mp4)
 
