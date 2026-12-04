@@ -53,7 +53,9 @@ const NewsletterLayout = ({ post, children }: NewsletterLayoutProps) => {
               ) : null}
 
               <VStack align="stretch" gap={6} mb={4}>
-                <Heading as="h1">{post.Subject}</Heading>
+                <Heading as="h1" textStyle="title">
+                  {post.Subject}
+                </Heading>
                 <AuthorCard
                   publishedAt={post["Pulished On"] ?? post["Published on"] ?? ""}
                   url={`https://danielwirtz.com/archive/${post.Slug ?? ""}`}

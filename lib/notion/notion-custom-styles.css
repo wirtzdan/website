@@ -84,3 +84,64 @@
   outline: 2px solid currentColor;
   outline-offset: 2px;
 }
+
+/* Typography: prose headings, links and captions.
+   The body is 19.2px (1.2em), so these em steps sit between the body and
+   the 28-32px article title (the `title` text style in theme.ts). */
+.notion-h {
+  font-family: var(--chakra-fonts-heading);
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+.notion-h1 {
+  font-size: 1.375em;
+  letter-spacing: -0.01em;
+}
+
+.notion-h2 {
+  font-size: 1.25em;
+  letter-spacing: -0.01em;
+}
+
+.notion-h3 {
+  font-size: 1.125em;
+}
+
+@media (max-width: 47.999em) {
+  .notion-h1 {
+    font-size: 1.25em;
+  }
+
+  .notion-h2 {
+    font-size: 1.125em;
+  }
+
+  .notion-h3 {
+    font-size: 1.0625em;
+  }
+}
+
+/* Underline from the font's own metrics, clear of descenders, at a softer
+   tint that firms up on hover. Only the colors animate. */
+.notion-link {
+  text-decoration-thickness: from-font;
+  text-underline-offset: 0.2em;
+  text-decoration-skip-ink: auto;
+  text-decoration-color: color-mix(in oklab, currentColor 45%, transparent);
+  transition-property: color, text-decoration-color;
+  transition-duration: 150ms;
+  transition-timing-function: ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .notion-link:hover {
+    text-decoration-color: currentColor;
+  }
+}
+
+/* Short descriptive text: no single word stranded on the last line. */
+.notion-asset-caption {
+  font-size: 0.875rem;
+  text-wrap: pretty;
+}

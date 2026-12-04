@@ -17,6 +17,9 @@ export const fontIbmPlexSans = IBM_Plex_Sans({
   adjustFontFallback: true,
   variable: "--font-ibm-plex-sans",
   weight: ["400", "500", "600", "700"],
+  // Real italics, so `font-synthesis: none` in the theme never has to fake
+  // a slanted Plex. Browsers only fetch an italic file when a page uses it.
+  style: ["normal", "italic"],
 });
 
 export const fontClassNames = `${fontSora.variable} ${fontIbmPlexSans.variable}`;
