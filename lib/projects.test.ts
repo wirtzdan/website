@@ -1,3 +1,6 @@
+import { existsSync } from "node:fs";
+import { join } from "node:path";
+
 import { expect, test } from "vite-plus/test";
 
 import { displayHost, PROJECTS, withUtm } from "@/lib/projects";
@@ -32,6 +35,12 @@ test("projects are the five live apps in order, on their official domains", () =
   ]);
   for (const project of PROJECTS) {
     expect(project.url).not.toContain("utm_");
-    expect(project.status).not.toBe("Live");
+    expect(project.logo).toMatch(/^\/static\/images\/projects\/[a-z]+\.png$/);
+  }
+});
+
+test("every project logo exists under public/", () => {
+  for (const project of PROJECTS) {
+    expect(existsSync(join(process.cwd(), "public", project.logo)), project.logo).toBe(true);
   }
 });

@@ -2,7 +2,7 @@
 
 import { Button, HStack, Icon, Menu, Portal, Text } from "@chakra-ui/react";
 import { ChevronDownIcon } from "@heroicons/react/20/solid";
-import { BoltIcon, BookOpenIcon, BookmarkIcon } from "@heroicons/react/24/solid";
+import { BoltIcon, BookOpenIcon, BookmarkIcon, CubeIcon } from "@heroicons/react/24/solid";
 import NextLink from "next/link";
 import {
   useCallback,
@@ -163,6 +163,21 @@ const ListsMenu = () => {
                     <BoltIcon />
                   </Icon>
                   <Text>Tools</Text>
+                </HStack>
+              </NextLink>
+            </Menu.Item>
+            <Menu.Item
+              _hover={{ bg: menuButtonHoverBg }}
+              _highlighted={{ bg: menuButtonHoverBg }}
+              value="item-3"
+              asChild
+            >
+              <NextLink href="/projects">
+                <HStack>
+                  <Icon boxSize={4.5} color={menuIconColor} asChild>
+                    <CubeIcon />
+                  </Icon>
+                  <Text>Projects</Text>
                 </HStack>
               </NextLink>
             </Menu.Item>
