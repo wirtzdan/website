@@ -72,7 +72,9 @@ const BlogLayout = ({ children, post }: BlogLayoutProps) => {
               </Box>
             ) : null}
             <VStack align="stretch" gap={6} mb={4}>
-              <Heading as="h1">{post.title}</Heading>
+              <Heading as="h1" textStyle="title">
+                {post.title}
+              </Heading>
               <AuthorCard publishedAt={post.publishDate} url={absoluteUrl(`/blog/${post.slug}`)} />
             </VStack>
           </VStack>

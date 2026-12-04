@@ -17,7 +17,9 @@ const PageLayout = ({ children, page }: PageLayoutProps) => {
         <article>
           <VStack w="100%" align="stretch" gap={6}>
             <VStack align="stretch" gap={6} mb={4}>
-              <Heading as="h1">{page.title}</Heading>
+              <Heading as="h1" textStyle="title">
+                {page.title}
+              </Heading>
             </VStack>
           </VStack>
           <div>{children}</div>
