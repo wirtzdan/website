@@ -1,11 +1,19 @@
 "use client";
 
 import React from "react";
-import { Avatar, Button, HStack, Icon, Stack, Text, VStack } from "@chakra-ui/react";
+import {
+  Avatar,
+  Button,
+  Clipboard,
+  HStack,
+  Icon,
+  Span,
+  Stack,
+  Text,
+  VStack,
+} from "@chakra-ui/react";
 import { CheckIcon, LinkIcon } from "@heroicons/react/20/solid";
 import { format } from "timeago.js";
-
-import { useClipboard } from "@/lib/use-clipboard";
 
 interface AuthorCardProps {
   readingTime?: string;
@@ -14,8 +22,6 @@ interface AuthorCardProps {
 }
 
 const AuthorCard = ({ readingTime = "", publishedAt, url }: AuthorCardProps) => {
-  const { hasCopied, onCopy } = useClipboard(url);
-
   return (
     <Stack direction="row" justify="space-between">
       <HStack>
@@ -33,32 +39,42 @@ const AuthorCard = ({ readingTime = "", publishedAt, url }: AuthorCardProps) => 
           </Text>
         </VStack>
       </HStack>
-      <HStack>
-        <Button
-          onClick={onCopy}
-          ml={2}
-          variant="outline"
-          size="sm"
-          minW="7.5rem"
-          color={
-            hasCopied
-              ? { _light: "green.600", _dark: "green.200" }
-              : { _light: "neutralD.100", _dark: "neutralD.1100" }
-          }
-          bg={{ _light: "white", _dark: "neutralD.100" }}
-        >
-          {hasCopied ? (
-            <Icon asChild>
-              <CheckIcon />
-            </Icon>
-          ) : (
-            <Icon asChild>
-              <LinkIcon />
-            </Icon>
-          )}
-          {hasCopied ? "Copied" : "Copy link"}
-        </Button>
-      </HStack>
+      <Clipboard.Root
+        value={url}
+        timeout={1500}
+        translations={{ triggerLabel: (copied) => (copied ? "Copied" : "Copy link") }}
+        asChild
+      >
+        <HStack>
+          <Clipboard.Trigger asChild>
+            <Button
+              ml={2}
+              variant="outline"
+              size="sm"
+              minW="7.5rem"
+              color={{ _light: "neutralD.100", _dark: "neutralD.1100" }}
+              css={{ "&[data-copied]": { color: { _light: "green.600", _dark: "green.200" } } }}
+              bg={{ _light: "white", _dark: "neutralD.100" }}
+            >
+              <Clipboard.Indicator
+                asChild
+                copied={
+                  <Icon asChild>
+                    <CheckIcon />
+                  </Icon>
+                }
+              >
+                <Icon asChild>
+                  <LinkIcon />
+                </Icon>
+              </Clipboard.Indicator>
+              <Clipboard.Indicator asChild copied={<Span>Copied</Span>}>
+                <Span>Copy link</Span>
+              </Clipboard.Indicator>
+            </Button>
+          </Clipboard.Trigger>
+        </HStack>
+      </Clipboard.Root>
     </Stack>
   );
 };
