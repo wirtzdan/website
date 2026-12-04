@@ -1,4 +1,10 @@
-import { createSystem, defaultConfig, defineConfig, defineRecipe } from "@chakra-ui/react";
+import {
+  createSystem,
+  defaultConfig,
+  defineConfig,
+  defineRecipe,
+  defineTextStyles,
+} from "@chakra-ui/react";
 import { blue, blueDark, slate, slateDark } from "@radix-ui/colors";
 
 const wrapColorScale = (scale: Record<string, string>) =>
@@ -28,6 +34,38 @@ const headingRecipe = defineRecipe({
     pb: "2",
     fontWeight: "600",
     color: { _light: "neutral.1100", _dark: "neutralD.1100" },
+    // Even out two-line titles instead of leaving one word on the last line.
+    textWrap: "balance",
+  },
+});
+
+// Chakra's text styles pin line-height in rem (`xl` is 20px over 1.875rem).
+// Unitless values track the size, so a `fontSize` override on a component
+// (like a card title set to `lg` inside an `xl` style) keeps sane leading.
+// Body sizes stay near 1.5, display sizes tighten toward 1.1, and only the
+// display sizes take negative tracking.
+const textStyles = defineTextStyles({
+  "2xs": { value: { fontSize: "2xs", lineHeight: "1.2" } },
+  xs: { value: { fontSize: "xs", lineHeight: "1.333" } },
+  sm: { value: { fontSize: "sm", lineHeight: "1.43" } },
+  md: { value: { fontSize: "md", lineHeight: "1.5" } },
+  lg: { value: { fontSize: "lg", lineHeight: "1.5" } },
+  xl: { value: { fontSize: "xl", lineHeight: "1.4" } },
+  "2xl": { value: { fontSize: "2xl", lineHeight: "1.3" } },
+  "3xl": { value: { fontSize: "3xl", lineHeight: "1.2", letterSpacing: "-0.01em" } },
+  "4xl": { value: { fontSize: "4xl", lineHeight: "1.15", letterSpacing: "-0.02em" } },
+  "5xl": { value: { fontSize: "5xl", lineHeight: "1.1", letterSpacing: "-0.025em" } },
+  "6xl": { value: { fontSize: "6xl", lineHeight: "1.1", letterSpacing: "-0.025em" } },
+  "7xl": { value: { fontSize: "7xl", lineHeight: "1.1", letterSpacing: "-0.025em" } },
+  label: { value: { fontSize: "sm", lineHeight: "1.43", fontWeight: "medium" } },
+  // The title of an article, page or newsletter issue. It has to outrank the
+  // headings inside the Notion prose (1.375em of the 19.2px body at most).
+  title: {
+    value: {
+      fontSize: { base: "1.75rem", md: "2rem" },
+      lineHeight: "1.2",
+      letterSpacing: "-0.015em",
+    },
   },
 });
 
@@ -93,6 +131,9 @@ const config = defineConfig({
       color: { _light: "neutral.1100", _dark: "neutralD.1100" },
       bg: { _light: "neutral.100", _dark: "neutralD.50" },
       fontSize: "1.2em",
+      // Never fake a bold or italic Plex or Sora: a missing file should show
+      // up as a regression, not as smeared glyphs.
+      fontSynthesis: "none",
     },
     ".deleted, .inserted": {
       fontStyle: "normal !important",
@@ -151,6 +192,7 @@ const config = defineConfig({
         },
       },
     },
+    textStyles,
     recipes: {
       heading: headingRecipe,
       button: buttonRecipe,

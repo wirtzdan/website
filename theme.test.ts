@@ -52,3 +52,11 @@ test("every focus-visible element shares one 2px blue ring with a 2px offset", (
     '"--chakra-colors-gray-focus-ring":"var(--chakra-colors-blue-500)"',
   );
 });
+
+test("text styles use unitless leading and the browser never fakes a weight or italic", () => {
+  const textStyles = JSON.stringify(theme._config.theme?.textStyles);
+  expect(textStyles).not.toMatch(/"lineHeight":"[\d.]+rem"/);
+  expect(textStyles).toContain('"title"');
+  expect(globalCss).toContain('"fontSynthesis":"none"');
+  expect(theme.getRecipe("heading", {}).base?.textWrap).toBe("balance");
+});
