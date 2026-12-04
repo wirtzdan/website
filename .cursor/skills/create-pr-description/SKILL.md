@@ -42,7 +42,7 @@ QA checklist:
 
 A table, then a video on its own line.
 
-- Rows: **Desktop** (~1440px) and **Mobile** (~390px). Add a row for each distinct state (error, empty, success).
+- Rows: **Desktop** (~1440px) and **Mobile** (~390px), both required for any UI change; a PR missing the Mobile row is not ready. Add a row for each distinct state (error, empty, success).
 - Columns: `Before` and `After`, each a screenshot.
 - Then a short video of the flow, alone in its own paragraph: `![](demo.mp4)`.
 - Capture with a headless browser only. Never open a visible window on someone's machine.

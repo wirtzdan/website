@@ -10,7 +10,7 @@ Use these sections, in this order:
 
 1. **Summary.** One to three plain sentences about the user-facing outcome, plus the Linear issue link (`https://linear.app/danielwirtz/issue/<KEY>-<n>/…`). With no issue, write `Linear: none, <reason>`.
 2. **Testing.** Deep links into the PR's Vercel preview, one per case, landing on the exact page and state. Use the stable branch alias host, the one with `-git-` in it. Then a `QA checklist:` of `- [ ]` steps a reviewer can tick. If a case cannot be reached by URL (for example a browser extension, or a desktop app), say how to load the local build and still include the checklist.
-3. **Visuals.** A table with a `Before` and an `After` column and one row per viewport (Desktop ~1440px, Mobile ~390px). Add rows for distinct states such as error or empty. Then a short video of the flow, on its own line.
+3. **Visuals.** A table with a `Before` and an `After` column and one row per viewport (Desktop ~1440px, Mobile ~390px). Both the Desktop and the Mobile row are required for UI changes; a PR missing the Mobile row is not ready. Add rows for distinct states such as error or empty. Then a short video of the flow, on its own line.
 4. **Details.** A collapsed `<details><summary>Full details and changelog</summary>` block holding everything else, including local test commands and results.
 
 Drop Testing or Visuals only when there is truly nothing to click or see (backend-only, docs-only, or an extension change with no website preview). If you drop a section, say why in the remaining body. Never leave placeholders.
@@ -49,6 +49,8 @@ Run `pnpm pr-body-lint` before you call the PR done. It reads a body file, or `g
 - No `## Summary`, or a Linear brief (`## Brief`, or Problem / Solution / Requirements) appears above it.
 - No `## Testing` section, or that section has no checklist, no link, and no reason there is nothing to click.
 - No `## Visuals` section and no explicit reason Visuals were omitted.
+- A Visuals before/after table without a `Mobile` row.
+- An "Open in Cursor" / "Open in Web" button block.
 - No `<details>` block titled "Full details and changelog".
 - The body contains "Generated with", "Made with Cursor", or a "— &lt;bot&gt; bot" footer.
 
