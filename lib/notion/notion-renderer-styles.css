@@ -498,8 +498,10 @@ html.dark,
   }
 }
 
-.notion-h:hover .notion-hash-link {
-  opacity: 1;
+@media (hover: hover) and (pointer: fine) {
+  .notion-h:hover .notion-hash-link {
+    opacity: 1;
+  }
 }
 
 .notion-hash-link {

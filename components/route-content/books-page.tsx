@@ -96,7 +96,7 @@ export default function BooksPage({ books }: BooksPageProps) {
           to { opacity: 1; }
         }
         .book-cover {
-          animation: book-cover-fade 240ms ease both;
+          animation: book-cover-fade 200ms cubic-bezier(0.23, 1, 0.32, 1) both;
         }
         @media (prefers-reduced-motion: reduce) {
           .book-cover { animation: none; }

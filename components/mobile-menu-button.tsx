@@ -42,6 +42,8 @@ const MobileMenuButton = ({ label, icon, as = "button", ...rest }: MobileMenuBut
       <Text
         fontSize="xs"
         fontWeight="500"
+        // A third of a 320px bar leaves ~60px once padded; keep the label on one line.
+        whiteSpace="nowrap"
         color={{ _light: "neutral.1000", _dark: "neutralD.1000" }}
       >
         {label}
@@ -53,7 +55,7 @@ const MobileMenuButton = ({ label, icon, as = "button", ...rest }: MobileMenuBut
     <VStack
       gap={0}
       rounded="md"
-      px={6}
+      px={2}
       w="100%"
       {...rest}
       asChild
@@ -61,7 +63,13 @@ const MobileMenuButton = ({ label, icon, as = "button", ...rest }: MobileMenuBut
       justify="center"
       userSelect="none"
       style={{ WebkitTouchCallout: "none", WebkitUserSelect: "none" }}
-      _active={{ bg: { _light: "neutral.200", _dark: "neutralD.300" } }}
+      transitionProperty="transform, background-color"
+      transitionDuration="fast"
+      transitionTimingFunction="cubic-bezier(0.23, 1, 0.32, 1)"
+      _active={{
+        bg: { _light: "neutral.200", _dark: "neutralD.300" },
+        transform: "scale(0.97)",
+      }}
       color={{ _light: "neutral.1100", _dark: "neutralD.1100" }}
     >
       {as === "button" ? <button type="button">{content}</button> : <Box as={as}>{content}</Box>}

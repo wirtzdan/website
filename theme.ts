@@ -36,6 +36,10 @@ const buttonRecipe = defineRecipe({
   base: {
     fontWeight: "500",
     borderRadius: "lg",
+    // Press feedback lands in 150ms on a strong ease-out (Chakra's default is
+    // 200ms on the built-in curve).
+    transitionDuration: "fast",
+    transitionTimingFunction: "cubic-bezier(0.23, 1, 0.32, 1)",
     _active: {
       transform: "scale(0.97)",
     },
@@ -53,6 +57,15 @@ const linkRecipe = defineRecipe({
 });
 
 const config = defineConfig({
+  // `_hover` defaults to `(hover: hover)` alone, which some Android phones
+  // claim. Requiring a fine pointer too keeps tapped elements from staying in
+  // their hover state.
+  conditions: {
+    hover: [
+      "@media (hover: hover) and (pointer: fine)",
+      "&:is(:hover, [data-hover]):not(:disabled, [data-disabled])",
+    ],
+  },
   globalCss: {
     // One focus ring everywhere: links and controls without a recipe get it
     // here, and recipe-styled ones pick it up through gray.focusRing below.
@@ -66,6 +79,11 @@ const config = defineConfig({
       "--safe-right": "env(safe-area-inset-right, 0px)",
       "--safe-bottom": "env(safe-area-inset-bottom, 0px)",
       "--safe-left": "env(safe-area-inset-left, 0px)",
+      // No gray flash over tapped links and buttons; every control has its own
+      // :active state instead. No font inflation in landscape on iOS (stylis
+      // adds the -webkit- prefix).
+      WebkitTapHighlightColor: "transparent",
+      textSizeAdjust: "100%",
       bg: "neutral.100",
       "&.dark": {
         bg: "neutralD.50",
@@ -96,6 +114,10 @@ const config = defineConfig({
       "@media (pointer: coarse), (max-width: 47.999em)": {
         fontSize: "16px !important",
       },
+    },
+    // Fire click on tap without waiting to see if a double-tap zoom follows.
+    "a, button, [role=button], label, summary": {
+      touchAction: "manipulation",
     },
     "button, [role=button]": {
       userSelect: "none",

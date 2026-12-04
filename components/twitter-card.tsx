@@ -37,12 +37,7 @@ const TwitterCard = ({ title, slug }: TwitterCardProps) => {
         unstyled
       >
         <LightMode>
-          <Button
-            colorPalette="blue"
-            transition="all 0.25s"
-            transitionTimingFunction="spring(1 100 10 10)"
-            _hover={{ transform: "translateY(-4px)", shadow: "sm" }}
-          >
+          <Button colorPalette="blue" _hover={{ shadow: "sm" }}>
             <TwitterLogo weight="fill" />
             Share on Twitter
           </Button>

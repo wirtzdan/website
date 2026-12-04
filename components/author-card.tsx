@@ -17,14 +17,14 @@ const AuthorCard = ({ readingTime = "", publishedAt, url }: AuthorCardProps) => 
   const { hasCopied, onCopy } = useClipboard(url);
 
   return (
-    <Stack direction="row" justify="space-between">
-      <HStack>
+    <Stack direction="row" justify="space-between" align="center" flexWrap="wrap" gap={3}>
+      <HStack minW={0}>
         <Avatar.Root h={10} w={10}>
           <Avatar.Fallback />
           <Avatar.Image alt="" src="/avatar-small.jpg" />
         </Avatar.Root>
         <VStack gap={0} align="start">
-          <Text fontSize="md" fontWeight="500">
+          <Text fontSize="md" fontWeight="500" whiteSpace="nowrap">
             Daniel Wirtz
           </Text>
           <Text fontSize="sm" color={{ _light: "neutral.1000", _dark: "neutralD.1000" }}>
@@ -33,10 +33,9 @@ const AuthorCard = ({ readingTime = "", publishedAt, url }: AuthorCardProps) => 
           </Text>
         </VStack>
       </HStack>
-      <HStack>
+      <HStack flexShrink={0}>
         <Button
           onClick={onCopy}
-          ml={2}
           variant="outline"
           size="sm"
           minW="7.5rem"
