@@ -33,7 +33,7 @@ export const PROJECTS: readonly Project[] = [
     url: "https://clipper.so",
     logo: "/static/images/projects/clipper.png",
     blurb:
-      "I am building Clipper so you can save bookmarks, highlights, and notes to a Notion database with a single click.",
+      "Clipper is a browser extension I made so you can save bookmarks, highlights, and notes to a Notion database with a single click.",
   },
   {
     name: "Markway",
