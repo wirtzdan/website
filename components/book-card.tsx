@@ -1,7 +1,7 @@
 "use client";
 import React, { useCallback, useState } from "react";
 import Image from "next/image";
-import { Box, HStack, Skeleton, Text, VStack } from "@chakra-ui/react";
+import { Box, HStack, Icon, Skeleton, Text, VStack } from "@chakra-ui/react";
 import { BookOpenIcon } from "@heroicons/react/24/solid";
 import { format } from "timeago.js";
 
@@ -25,12 +25,6 @@ interface BookCardProps {
 
 const COVER_WIDTH = 90;
 const COVER_HEIGHT = 135;
-
-const placeholderIcon = {
-  width: 28,
-  height: 28,
-  display: "block",
-} as const;
 
 const BookCard = ({
   title,
@@ -114,7 +108,9 @@ const BookCard = ({
                 }}
               />
             ) : (
-              <BookOpenIcon width={28} height={28} aria-hidden style={placeholderIcon} />
+              <Icon boxSize="7" asChild>
+                <BookOpenIcon aria-hidden />
+              </Icon>
             )}
           </Box>
           <VStack align="start" justify="flex-start" gap={1} maxW="lg" pl={28} h="100%">
