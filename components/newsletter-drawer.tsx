@@ -43,7 +43,7 @@ const NewsletterDrawer = ({ placement }: NewsletterDrawerProps) => {
               <Drawer.Content borderTopRadius="6px" bg={{ _light: "white", _dark: "neutralD.50" }}>
                 <Drawer.CloseTrigger />
                 <Drawer.Header>Subscribe</Drawer.Header>
-                <Drawer.Body pb={4}>
+                <Drawer.Body pb="calc(1rem + var(--safe-bottom, 0px))" overscrollBehavior="contain">
                   <SubscribeCard card={false} />
                 </Drawer.Body>
               </Drawer.Content>

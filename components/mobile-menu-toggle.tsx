@@ -64,7 +64,7 @@ const MobileMenuToggle = () => {
               <Drawer.Header>
                 <Drawer.Title srOnly>Menu</Drawer.Title>
               </Drawer.Header>
-              <Drawer.Body pb="calc(1rem + var(--safe-bottom, 0px))">
+              <Drawer.Body pb="calc(1rem + var(--safe-bottom, 0px))" overscrollBehavior="contain">
                 <VStack gap={4}>
                   <VStack w="100%">
                     <MobileMenuItem href="/" title="Home" onClick={onClose} />

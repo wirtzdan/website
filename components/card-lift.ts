@@ -14,7 +14,7 @@ export const cardStillProps: BoxProps = {
     },
   },
   css: {
-    "@media (hover: hover) and (prefers-reduced-motion: no-preference)": {
+    "@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)": {
       "&:hover > .card-lift": {
         transform: "translateY(-4px)",
       },
