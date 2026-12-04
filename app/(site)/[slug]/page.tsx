@@ -20,7 +20,7 @@ export async function generateMetadata({
   const pages = await getAllPages();
   const page = pages.results.find((entry) => entry.slug === slug && entry.isPublished);
   if (!page) {
-    return { title: "Page" };
+    return { title: "Page not found" };
   }
   const description =
     page.description ??

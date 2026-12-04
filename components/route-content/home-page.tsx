@@ -29,11 +29,18 @@ export default function HomePage({ posts }: HomePageProps) {
       <Section>
         <VStack gap={4} align="start">
           <VStack gap={6} align="start">
-            <HStack justify="space-between" w="100%" align="center" fontSize="2xl">
+            <HStack
+              justify="space-between"
+              w="100%"
+              align="center"
+              fontSize="2xl"
+              flexWrap="wrap"
+              rowGap={2}
+            >
               <Heading as="h1" size="lg">
-                Hey there. 👋
+                Hey there.&nbsp;👋
               </Heading>
-              <Button variant="ghost" size={["sm", "md"]} asChild type={undefined}>
+              <Button variant="ghost" size={["sm", "md"]} flexShrink={0} asChild type={undefined}>
                 <NextLink href="/about">
                   More about me
                   <Icon asChild>
@@ -56,9 +63,9 @@ export default function HomePage({ posts }: HomePageProps) {
       </Section>
       <Section>
         <VStack align="start" gap={8}>
-          <HStack justify="space-between" w="100%" align="center">
+          <HStack justify="space-between" w="100%" align="center" flexWrap="wrap" rowGap={2}>
             <Heading size="lg">Latest posts</Heading>
-            <Button size={["sm", "md"]} variant="ghost" asChild type={undefined}>
+            <Button size={["sm", "md"]} variant="ghost" flexShrink={0} asChild type={undefined}>
               <NextLink href="/blog">
                 All posts
                 <Icon asChild>

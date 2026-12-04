@@ -5,6 +5,8 @@ import { usePalette } from "react-palette";
 
 import Image from "./image";
 import Link from "@/components/link";
+
+import { cardLiftProps, cardStillProps } from "./card-lift";
 import type { AirtableImage } from "@/types/content";
 
 interface ProjectCardProps {
@@ -28,64 +30,64 @@ const ProjectCard = ({ name, description, logo, link = "#", type }: ProjectCardP
 
   return (
     <Link href={link} unstyled>
-      <HStack
-        p={4}
-        bg={{ _light: "white", _dark: "neutralD.100" }}
-        rounded="lg"
-        borderWidth="1px"
-        borderColor={{ _light: "neutral.400", _dark: "neutralD.400" }}
-        w="100%"
-        h="100%"
-        textAlign="left"
-        align="start"
-        gap={4}
-        transition="all 0.25s"
-        transitionTimingFunction="spring(1 100 10 10)"
-        _hover={{ transform: "translateY(-4px)", shadow: "lg" }}
-      >
-        <Box
+      <Box {...cardStillProps} h="100%">
+        <HStack
+          {...cardLiftProps}
+          p={4}
+          bg={{ _light: "white", _dark: "neutralD.100" }}
           rounded="lg"
-          p={2}
-          position="relative"
-          overflow="hidden"
-          lineHeight={0}
-          boxShadow="inset 0 0 1px 1px rgba(0, 0, 0, 0.04)"
+          borderWidth="1px"
+          borderColor={{ _light: "neutral.400", _dark: "neutralD.400" }}
+          w="100%"
+          h="100%"
+          textAlign="left"
+          align="start"
+          gap={4}
         >
           <Box
-            bg={data.lightVibrant}
-            position="absolute"
-            top={0}
-            bottom={0}
-            left={0}
-            right={0}
-            opacity={0.25}
-          />
-          <Image
-            src={logoUrl}
-            height={36}
-            width={36}
-            alt={name ?? "Project logo"}
-            style={{ borderRadius: "0.375rem" }}
-          />
-        </Box>
+            rounded="lg"
+            p={2}
+            position="relative"
+            overflow="hidden"
+            lineHeight={0}
+            boxShadow="inset 0 0 1px 1px rgba(0, 0, 0, 0.04)"
+          >
+            <Box
+              bg={data.lightVibrant}
+              position="absolute"
+              top={0}
+              bottom={0}
+              left={0}
+              right={0}
+              opacity={0.25}
+            />
+            <Image
+              src={logoUrl}
+              height={36}
+              width={36}
+              alt={name ?? "Project logo"}
+              style={{ borderRadius: "0.375rem" }}
+            />
+          </Box>
 
-        <VStack align="start" justify="flex-start" gap={1}>
-          <VStack gap={0} align="start">
-            <HStack>
-              <Text fontWeight="bold" fontSize="md" lineClamp={2}>
-                {name}
+          <VStack align="start" justify="flex-start" gap={1}>
+            <VStack gap={0} align="start">
+              <HStack>
+                <Text fontWeight="bold" fontSize="md" lineClamp={2}>
+                  {name}
+                </Text>
+                <Tag.Root size="sm" colorPalette={getTypeColor(type)}>
+                  {type}
+                </Tag.Root>
+              </HStack>
+
+              <Text fontSize="sm" color={{ _light: "neutral.1000", _dark: "neutralD.1000" }}>
+                {description}
               </Text>
-              <Tag.Root size="sm" colorPalette={getTypeColor(type)}>
-                {type}
-              </Tag.Root>
-            </HStack>
-
-            <Text fontSize="sm" color={{ _light: "neutral.1000", _dark: "neutralD.1000" }}>
-              {description}
-            </Text>
+            </VStack>
           </VStack>
-        </VStack>
-      </HStack>
+        </HStack>
+      </Box>
     </Link>
   );
 };

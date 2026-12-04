@@ -66,7 +66,7 @@ const BookCard = ({
           textAlign="left"
           align="start"
           gap={4}
-          height={36}
+          minH={36}
           position="relative"
         >
           <Box

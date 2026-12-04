@@ -1,6 +1,7 @@
 "use client";
 
 import { AspectRatio, Box, Image, Text, VStack, HStack } from "@chakra-ui/react";
+import { useState } from "react";
 import { format } from "timeago.js";
 
 import { cardLiftProps, cardStillProps } from "./card-lift";
@@ -17,6 +18,10 @@ interface BookmarkCardProps {
 }
 
 const BookmarkCard = ({ title, cover, type, link, created, eager = false }: BookmarkCardProps) => {
+  // Raindrop covers are third-party screenshots and some 404. Fall back to the
+  // empty frame instead of the browser's broken-image icon and alt text.
+  const [coverFailed, setCoverFailed] = useState(false);
+
   return (
     <Box asChild {...cardStillProps} color="inherit" textDecoration="none" cursor="pointer">
       <a href={link} target="_blank" rel="noopener noreferrer">
@@ -40,9 +45,10 @@ const BookmarkCard = ({ title, cover, type, link, created, eager = false }: Book
               borderBottomWidth="1px"
               borderColor={{ _light: "neutral.400", _dark: "neutralD.400" }}
             >
-              {cover ? (
+              {cover && !coverFailed ? (
                 <Image
                   src={cover}
+                  onError={() => setCoverFailed(true)}
                   objectFit="cover"
                   alt={title}
                   loading={eager ? "eager" : "lazy"}
@@ -59,10 +65,12 @@ const BookmarkCard = ({ title, cover, type, link, created, eager = false }: Book
             <Text fontSize="sm" lineClamp={2} fontWeight="500">
               {title}
             </Text>
-            <HStack gap={1}>
+            {/* Wrap "Link" and "– 5 days ago" as whole units in the narrow two-column grid. */}
+            <HStack gap={1} flexWrap="wrap" rowGap={0}>
               <Text
                 fontSize="xs"
                 fontWeight="500"
+                whiteSpace="nowrap"
                 color={{ _light: "neutral.1000", _dark: "neutralD.1000" }}
                 textTransform="capitalize"
               >
@@ -71,6 +79,7 @@ const BookmarkCard = ({ title, cover, type, link, created, eager = false }: Book
               <Text
                 fontSize="xs"
                 fontWeight="400"
+                whiteSpace="nowrap"
                 color={{ _light: "neutral.1000", _dark: "neutralD.1000" }}
               >
                 – {format(created)}

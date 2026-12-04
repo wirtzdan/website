@@ -5,6 +5,9 @@ import { SITE_URL, absoluteUrl } from "@/lib/site-url";
 export const SITE_NAME = "Daniel Wirtz";
 export const SITE_TAGLINE = "Senior Design Engineer";
 export const THEME_COLOR = "#3182CE";
+/** Browser chrome colors: Radix slate1 and slateDark1, the page backgrounds. */
+export const THEME_COLOR_LIGHT = "#fbfcfd";
+export const THEME_COLOR_DARK = "#151718";
 export const TWITTER_HANDLE = "@wirtzdan";
 
 const siteDescription = "Senior Design Engineer at Giving What We Can, based in the Netherlands.";

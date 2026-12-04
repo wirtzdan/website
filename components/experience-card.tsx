@@ -17,8 +17,13 @@ const ExperienceCard = ({ company, logo, role, date, description }: ExperienceCa
         <Image
           src={`/static/images/companies/${logo}.jpg`}
           alt={company}
+          // Before the file arrives the img has no intrinsic width, so the row
+          // squeezed it to 0 and the text jumped 34px right when it loaded.
+          htmlWidth={48}
+          htmlHeight={48}
           w={12}
           h={12}
+          flexShrink={0}
           mt={1.5}
           rounded="lg"
         />

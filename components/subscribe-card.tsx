@@ -34,8 +34,11 @@ export const SubscribeCard = ({
           <Image
             alt=""
             src="/newsletter-logo.png"
+            htmlWidth={150}
+            htmlHeight={150}
             borderRadius="full"
             boxSize={{ base: "80px", md: "150px" }}
+            flexShrink={0}
             boxShadow="xs"
             filter={{ _light: "none", _dark: "invert(1)" }}
           />
