@@ -58,6 +58,7 @@ const MobileMenuToggle = () => {
                       <MobileMenuItem href="/books" title="Books" onClick={onClose} />
                       <MobileMenuItem href="/bookmarks" title="Bookmarks" onClick={onClose} />
                       <MobileMenuItem href="/tools" title="Tools" onClick={onClose} />
+                      <MobileMenuItem href="/projects" title="Projects" onClick={onClose} />
                       <MobileMenuItem href="/privacy" title="Privacy" onClick={onClose} />
                       <MobileMenuItem
                         href="mailto:daniel@danielwirtz.com"
