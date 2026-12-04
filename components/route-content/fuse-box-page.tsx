@@ -18,6 +18,7 @@ import {
   Button,
   Checkbox,
   ColorPicker,
+  Field,
   Flex,
   Grid,
   HStack,
@@ -29,6 +30,7 @@ import {
   Portal,
   ScrollArea,
   Splitter,
+  Tabs,
   Text,
   useBreakpointValue,
   VStack,
@@ -643,12 +645,15 @@ const titlePlaceholders: Record<DeviceKind, string> = {
   empty: "",
 };
 
+const fieldLabelStyles = {
+  fontSize: "xs",
+  lineHeight: "1.5",
+  fontWeight: "500",
+  color: "fg.muted",
+} as const;
+
 function FieldLabel({ children }: { children: ReactNode }) {
-  return (
-    <Text fontSize="xs" fontWeight="500" color="fg.muted" mb={1}>
-      {children}
-    </Text>
-  );
+  return <Field.Label {...fieldLabelStyles}>{children}</Field.Label>;
 }
 
 function ColorField({ color, onChange }: { color: string; onChange: (color: string) => void }) {
@@ -661,9 +666,10 @@ function ColorField({ color, onChange }: { color: string; onChange: (color: stri
       onValueChange={(details) => onChange(details.value.toString("hex").toLowerCase())}
       closeOnSelect
       positioning={{ placement: "bottom-start" }}
+      gap={1}
     >
       <ColorPicker.HiddenInput />
-      <ColorPicker.Label srOnly>Colour</ColorPicker.Label>
+      <ColorPicker.Label {...fieldLabelStyles}>Colour</ColorPicker.Label>
       <ColorPicker.Control>
         <ColorPicker.Trigger px={2} gap={2} w="full" justifyContent="start">
           <ColorPicker.ValueSwatch boxSize="4" rounded="full" />
@@ -769,7 +775,7 @@ function DeviceItem({
           <VStack align="stretch" gap={3}>
             {!isEmpty ? (
               <>
-                <Box>
+                <Field.Root gap={1}>
                   <FieldLabel>Name</FieldLabel>
                   <Input
                     size="sm"
@@ -778,8 +784,8 @@ function DeviceItem({
                     value={device.title}
                     onChange={(event) => onChange({ title: event.currentTarget.value })}
                   />
-                </Box>
-                <Box>
+                </Field.Root>
+                <Field.Root gap={1}>
                   <FieldLabel>Details</FieldLabel>
                   <Input
                     size="sm"
@@ -790,11 +796,11 @@ function DeviceItem({
                     value={device.detail}
                     onChange={(event) => onChange({ detail: event.currentTarget.value })}
                   />
-                </Box>
+                </Field.Root>
               </>
             ) : null}
             <Grid templateColumns="1fr 1fr" gap={2}>
-              <Box minW={0}>
+              <Field.Root gap={1} minW={0}>
                 <FieldLabel>Type</FieldLabel>
                 <SmallSelect
                   label="Type"
@@ -807,8 +813,8 @@ function DeviceItem({
                     </option>
                   ))}
                 </SmallSelect>
-              </Box>
-              <Box minW={0}>
+              </Field.Root>
+              <Field.Root gap={1} minW={0}>
                 <FieldLabel>Width</FieldLabel>
                 <SmallSelect
                   label="Width in modules"
@@ -821,10 +827,10 @@ function DeviceItem({
                     </option>
                   ))}
                 </SmallSelect>
-              </Box>
+              </Field.Root>
             </Grid>
             {device.kind === "group" ? (
-              <Box>
+              <Field.Root gap={1}>
                 <FieldLabel>Earth-leakage switch</FieldLabel>
                 <SmallSelect
                   label="Earth-leakage switch"
@@ -838,13 +844,10 @@ function DeviceItem({
                     </option>
                   ))}
                 </SmallSelect>
-              </Box>
+              </Field.Root>
             ) : null}
             {device.kind === "rcd" && color ? (
-              <Box>
-                <FieldLabel>Colour</FieldLabel>
-                <ColorField color={color} onChange={(value) => onChange({ color: value })} />
-              </Box>
+              <ColorField color={color} onChange={(value) => onChange({ color: value })} />
             ) : null}
             <HStack gap={1} wrap="wrap">
               <Button
@@ -1216,29 +1219,6 @@ export default function FuseBoxPage() {
         </Flex>
 
         <Flex as="main" direction="column" flex="1" minH={0}>
-          <HStack
-            display={{ base: "flex", lg: "none" }}
-            flex="none"
-            gap={1}
-            p={2}
-            bg={panelBg}
-            borderBottomWidth="1px"
-            borderColor={border}
-          >
-            {(["edit", "preview"] as const).map((tab) => (
-              <Button
-                key={tab}
-                flex={1}
-                size="sm"
-                variant={mobileTab === tab ? "subtle" : "ghost"}
-                onClick={() => setMobileTab(tab)}
-              >
-                {tab === "edit" ? <PencilSimple /> : <Eye />}
-                {tab === "edit" ? "Edit" : "Preview"}
-              </Button>
-            ))}
-          </HStack>
-
           {isDesktop ? (
             <Splitter.Root
               flex={1}
@@ -1262,14 +1242,58 @@ export default function FuseBoxPage() {
               </Splitter.Panel>
             </Splitter.Root>
           ) : (
-            <Flex
+            <Tabs.Root
+              value={mobileTab}
+              onValueChange={(details) => setMobileTab(details.value as "edit" | "preview")}
+              variant="subtle"
+              size="sm"
+              fitted
+              lazyMount
+              unmountOnExit
+              display="flex"
+              flexDirection="column"
               flex={1}
               minH={0}
-              direction="column"
-              bg={mobileTab === "edit" ? panelBg : undefined}
             >
-              {mobileTab === "edit" ? <EditorScroll>{editor}</EditorScroll> : preview}
-            </Flex>
+              <Tabs.List
+                display={{ base: "flex", lg: "none" }}
+                flex="none"
+                gap={1}
+                p={2}
+                bg={panelBg}
+                borderBottomWidth="1px"
+                borderColor={border}
+              >
+                {(["edit", "preview"] as const).map((tab) => (
+                  <Tabs.Trigger
+                    key={tab}
+                    value={tab}
+                    px="3.5"
+                    rounded="lg"
+                    color="fg"
+                    _hover={{ bg: "colorPalette.subtle" }}
+                    _icon={{ boxSize: "4" }}
+                  >
+                    {tab === "edit" ? <PencilSimple /> : <Eye />}
+                    {tab === "edit" ? "Edit" : "Preview"}
+                  </Tabs.Trigger>
+                ))}
+              </Tabs.List>
+              {(["edit", "preview"] as const).map((tab) => (
+                <Tabs.Content
+                  key={tab}
+                  value={tab}
+                  pt={0}
+                  flex={1}
+                  minH={0}
+                  display="flex"
+                  flexDirection="column"
+                  bg={tab === "edit" ? panelBg : undefined}
+                >
+                  {tab === "edit" ? <EditorScroll>{editor}</EditorScroll> : preview}
+                </Tabs.Content>
+              ))}
+            </Tabs.Root>
           )}
         </Flex>
       </Flex>
